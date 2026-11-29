@@ -1,70 +1,57 @@
 import type { FaqRow, PolicyRow } from "./types";
 
 /*
- * Practicals rows from design/artifact.html. Every policy is still marked
- * `tbc` because the hosts have not confirmed them (docs/plan.md,
- * "Content still marked [TBC]"). Flip `tbc` to false once confirmed.
+ * Practicals rows, confirmed by the hosts on 2026-11-28 (none is marked
+ * `tbc` any more; set it back to true on a row to show the dashed
+ * "to confirm" marker if something changes and needs checking).
  */
 export const policies: PolicyRow[] = [
   {
     term: "Check-in",
     detail:
-      "From 4:00 pm, self check-in with a keypad code sent the morning of arrival.",
-    tbc: true,
+      "From 4:00 pm, self check-in with a keypad code sent the morning of arrival. Early check-in from 2:00 pm is $50, on request, and only when the calendar allows.",
+    tbc: false,
   },
   {
     term: "Check-out",
     detail:
-      "By 11:00 am. Late check-out to 1:00 pm when the calendar allows — just ask.",
-    tbc: true,
+      "By 10:00 am. Late check-out to 1:00 pm is $50, on request, and only when the calendar allows.",
+    tbc: false,
   },
   {
     term: "Cleaning",
     detail:
       "One flat cleaning fee per stay, shown at booking. No hidden chore list on departure.",
-    tbc: true,
+    tbc: false,
   },
   {
     term: "Pets",
-    // The "to confirm" marker completes this sentence while `tbc` is true; once the fee is confirmed, rewrite as e.g. "Welcome. $X per stay." and set `tbc: false`.
-    detail: "Welcome. Fee per stay",
-    tbc: true,
+    detail: "Welcome. Pet fee per stay, shown at booking.",
+    tbc: false,
   },
   {
     term: "Cancellation",
     detail: "Full refund up to 14 days before arrival; 50% up to 7 days.",
-    tbc: true,
+    tbc: false,
   },
   {
     term: "Questions",
     detail:
       "A real person answers — our Airbnb response rate is 100%, typically within the hour.",
-    tbc: true,
+    tbc: false,
   },
 ];
 
 /*
- * Direct-booking questions that stop a booking. Answers depend on how
- * Hospitable Direct and its payment setup are configured (open items for
- * steps 6 and 14), so they are placeholders.
+ * Direct-booking questions under "Booking direct". The payment / checkout
+ * flow question is held back until the hosts write it, and the security
+ * deposit question was removed (2026-11-28); add rows back here when ready.
  */
 export const faqs: FaqRow[] = [
   {
-    question: "How does payment work when I book direct?",
-    answer:
-      "[TBC] Describe the checkout flow: card payment through the booking widget, when the card is charged, and what confirmation the guest receives.",
-    tbc: true,
-  },
-  {
-    question: "Is there a deposit, and what happens if something gets damaged?",
-    answer:
-      "[TBC] Describe the security deposit or damage waiver, who holds it, and when it is released.",
-    tbc: true,
-  },
-  {
     question: "What is the cancellation policy for direct bookings?",
     answer:
-      "[TBC] Confirm whether the 14-day / 7-day policy above applies to direct bookings and how refunds are issued.",
-    tbc: true,
+      "The same as booking anywhere else: a full refund up to 14 days before arrival, and 50% up to 7 days before.",
+    tbc: false,
   },
 ];
