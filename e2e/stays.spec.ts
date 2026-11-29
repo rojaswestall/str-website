@@ -307,4 +307,58 @@ test.describe("property pages", () => {
       nearby.getByRole("link", { name: /full area guide/ }),
     ).toHaveAttribute("href", "/area?house=oak-hill");
   });
+
+  test("sections stack as Book direct, practicals, reviews, map, nearby on narrow screens", async ({
+    page,
+  }) => {
+    const sections = {
+      home: "section[aria-labelledby=house-heading]",
+      amenities: "section[aria-labelledby=amenities-heading]",
+      book: "section#book",
+      practicals: "section#practicals",
+      reviews: "section[aria-labelledby=quotes-heading]",
+      map: "section[aria-labelledby=map-heading]",
+      nearby: "section[aria-labelledby=nearby-heading]",
+    };
+    const visualOrder = async () => {
+      const tops = await Promise.all(
+        Object.entries(sections).map(async ([name, selector]) => {
+          const box = await page.locator(selector).boundingBox();
+          return [name, box?.y ?? Number.NaN] as const;
+        }),
+      );
+      return tops.sort((a, b) => a[1] - b[1]).map(([name]) => name);
+    };
+
+    // Stacked, below lg: the DOM order is the reading order.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/stays/oak-hill");
+    const stacked = [
+      "home",
+      "amenities",
+      "book",
+      "practicals",
+      "reviews",
+      "map",
+      "nearby",
+    ];
+    expect(await visualOrder()).toEqual(stacked);
+
+    // Two columns from lg: the left column keeps reviews above practicals,
+    // and the booking panel sits beside the copy, level with the top.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const left = (await visualOrder()).filter((name) => name !== "book");
+    expect(left).toEqual([
+      "home",
+      "amenities",
+      "reviews",
+      "practicals",
+      "map",
+      "nearby",
+    ]);
+    const book = await page.locator(sections.book).boundingBox();
+    const home = await page.locator(sections.home).boundingBox();
+    expect(book && home && book.x > home.x + home.width).toBe(true);
+    expect(Math.abs((book?.y ?? 0) - (home?.y ?? 0))).toBeLessThan(2);
+  });
 });

@@ -119,8 +119,15 @@ export default async function StayPage({
           className="mt-[clamp(2rem,4vw,3rem)]"
         />
 
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(2.5rem,5vw,4rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-start">
-          <div className="flex min-w-0 flex-col gap-[clamp(2rem,4vw,3rem)]">
+        {/*
+         * Two columns from lg: the copy on the left, the booking panel sticky
+         * on the right. Below lg everything stacks, and the DOM order is the
+         * stacked reading order: the home and amenities, then Book direct,
+         * practicals, reviews, the map, and Near this home. On desktop the
+         * left column keeps reviews above practicals with lg:order.
+         */}
+        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(2rem,4vw,3rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-start lg:gap-x-[clamp(2.5rem,5vw,4rem)]">
+          <div className="flex min-w-0 flex-col gap-[clamp(2rem,4vw,3rem)] lg:col-start-1 lg:row-start-1">
             <section
               aria-labelledby="house-heading"
               className="flex flex-col gap-4"
@@ -134,36 +141,34 @@ export default async function StayPage({
                 items={propertySpecItems(property)}
               />
             </section>
-
             <AmenityList amenities={property.amenities} />
-
-            <Quotes quotes={property.quotes} />
-
-            <section
-              id="practicals"
-              aria-labelledby="practicals-heading"
-              className="flex flex-col gap-4"
-            >
-              <MonoHeading id="practicals-heading">Practicals</MonoHeading>
-              <PracticalsList />
-            </section>
-
-            <section
-              aria-labelledby="map-heading"
-              className="flex flex-col gap-4"
-            >
-              <MonoHeading id="map-heading">Where it is</MonoHeading>
-              <CityMap highlightSlug={property.slug} />
-            </section>
-
-            <NearbyPicks property={property} />
           </div>
 
           <BookingPanel
             property={property}
             searchParams={searchParams}
-            className="lg:sticky lg:top-8"
+            className="lg:sticky lg:top-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           />
+
+          <div className="flex min-w-0 flex-col gap-[clamp(2rem,4vw,3rem)] lg:col-start-1 lg:row-start-2">
+            <section
+              id="practicals"
+              aria-labelledby="practicals-heading"
+              className="flex flex-col gap-4 lg:order-2"
+            >
+              <MonoHeading id="practicals-heading">Practicals</MonoHeading>
+              <PracticalsList />
+            </section>
+            <Quotes quotes={property.quotes} className="lg:order-1" />
+            <section
+              aria-labelledby="map-heading"
+              className="flex flex-col gap-4 lg:order-3"
+            >
+              <MonoHeading id="map-heading">Where it is</MonoHeading>
+              <CityMap highlightSlug={property.slug} />
+            </section>
+            <NearbyPicks property={property} className="lg:order-4" />
+          </div>
         </div>
       </Section>
 
