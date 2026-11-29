@@ -9,7 +9,7 @@ export const policies: PolicyRow[] = [
   {
     term: "Check-in",
     detail:
-      "From 4:00 pm, self check-in with a keypad code sent the morning of arrival. Early check-in is $50, on request, and only when the calendar allows.",
+      "From 4:00 pm, self check-in with a keypad code sent the morning of arrival. Early check-in from 2:00 pm is $50, on request, and only when the calendar allows.",
     tbc: false,
   },
   {

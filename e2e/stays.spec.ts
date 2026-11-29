@@ -211,7 +211,7 @@ test.describe("property pages", () => {
 
     // Confirmed wording, and nothing left marked "to confirm".
     for (const text of [
-      "Early check-in is $50, on request, and only when the calendar allows.",
+      "Early check-in from 2:00 pm is $50, on request, and only when the calendar allows.",
       "By 10:00 am. Late check-out to 1:00 pm is $50, on request, and only when the calendar allows.",
       "Welcome. Pet fee per stay, shown at booking.",
       "Full refund up to 14 days before arrival; 50% up to 7 days.",
