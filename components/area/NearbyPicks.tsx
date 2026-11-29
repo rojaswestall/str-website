@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MonoHeading } from "@/components/property/MonoHeading";
 import { TbcText } from "@/components/ui";
 import { getAreaPicksNear, getTravel, type Property } from "@/content";
+import { cx } from "@/lib/cx";
 import { KIND_LABEL } from "./AreaPickCard";
 import { TravelTime } from "./DriveTimes";
 
@@ -13,9 +14,11 @@ import { TravelTime } from "./DriveTimes";
 export function NearbyPicks({
   property,
   limit = 3,
+  className,
 }: {
   property: Property;
   limit?: number;
+  className?: string;
 }) {
   const picks = getAreaPicksNear(property.slug).slice(0, limit);
   if (picks.length === 0) return null;
@@ -23,7 +26,7 @@ export function NearbyPicks({
     <section
       aria-labelledby="nearby-heading"
       data-testid="nearby-picks"
-      className="flex flex-col gap-4"
+      className={cx("flex flex-col gap-4", className)}
     >
       <MonoHeading id="nearby-heading">Near this home</MonoHeading>
       <ul className="m-0 list-none border-t border-hairline p-0">
