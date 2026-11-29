@@ -134,7 +134,7 @@ test.describe("property pages", () => {
     await expect(popup).toBeVisible();
   });
 
-  test("shows the gallery, the spec strip with unconfirmed values, and the guest quotes", async ({
+  test("shows the gallery, the spec strip, and the guest quotes", async ({
     page,
   }) => {
     await page.goto("/stays/fire-side");
@@ -147,15 +147,9 @@ test.describe("property pages", () => {
     await expect(specs).toContainText("2.5 bath");
     // Minimum nights is not shown (the booking calendar enforces it per date).
     await expect(specs).not.toContainText("min");
-    await expect(specs).toContainText("rate t.b.c.");
-
-    // Pets: just "Welcome", with the fee still to confirm.
-    await expect(
-      page.locator("section#practicals").getByText("Welcome. Fee per stay"),
-    ).toBeVisible();
-    await expect(page.locator("section#practicals")).not.toContainText(
-      "at all three",
-    );
+    // No rate placeholder: the strip shows a rate only once one is set.
+    await expect(specs).not.toContainText("t.b.c.");
+    await expect(specs).not.toContainText("rate");
 
     await expect(
       page
@@ -206,10 +200,26 @@ test.describe("property pages", () => {
     await expect(
       faq.getByRole("heading", { level: 3, name: "Booking direct" }),
     ).toBeVisible();
-    await expect(faq.locator("dt")).toHaveCount(3);
+    // Only the cancellation question for now: payment is held back until
+    // the hosts write it, and the security deposit question is gone.
+    await expect(faq.locator("dt")).toHaveCount(1);
     await expect(faq).toContainText(
-      "How does payment work when I book direct?",
+      "What is the cancellation policy for direct bookings?",
     );
+    await expect(section).not.toContainText(/deposit/i);
+    await expect(section).not.toContainText("How does payment work");
+
+    // Confirmed wording, and nothing left marked "to confirm".
+    for (const text of [
+      "Early check-in is $50, on request, and only when the calendar allows.",
+      "By 10:00 am. Late check-out to 1:00 pm is $50, on request, and only when the calendar allows.",
+      "Welcome. Pet fee per stay, shown at booking.",
+      "Full refund up to 14 days before arrival; 50% up to 7 days.",
+    ]) {
+      await expect(section).toContainText(text);
+    }
+    await expect(section).not.toContainText(/to confirm/i);
+    await expect(section.locator("[data-tbc]")).toHaveCount(0);
 
     const map = page.getByTestId("city-map");
     await expect(map.locator("[data-map-pin]")).toHaveCount(3);

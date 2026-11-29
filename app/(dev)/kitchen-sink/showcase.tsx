@@ -94,14 +94,6 @@ export function Showcase({ theme }: { theme: "light" | "dark" }) {
             { label: `${house.bedrooms} bed` },
             { label: `${house.beds} beds` },
             { label: `${house.bathrooms} bath` },
-            {
-              label:
-                house.rateFrom === null
-                  ? "rate t.b.c."
-                  : `from $${house.rateFrom} / night`,
-              tbc: house.rateFrom === null,
-              strong: house.rateFrom !== null,
-            },
           ]}
         />
         <SpecRow

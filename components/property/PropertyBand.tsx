@@ -22,16 +22,17 @@ export function propertyRoomItems(property: Property): SpecItem[] {
 }
 
 /**
- * The full mono spec strip for a house page: the rooms plus the nightly rate,
- * which renders as Tbc until confirmed. (Minimum nights was removed
- * 2026-11-27; the booking calendar enforces the real minimum per date.)
+ * The full mono spec strip for a house page: the rooms, plus "from $X / night"
+ * once `rateFrom` is set (no placeholder while it is null; the booking panel
+ * quotes real prices). Minimum nights was removed 2026-11-27; the booking
+ * calendar enforces the real minimum per date.
  */
 export function propertySpecItems(property: Property): SpecItem[] {
   return [
     ...propertyRoomItems(property),
-    property.rateFrom === null
-      ? { label: "rate t.b.c.", tbc: true }
-      : { label: `from $${property.rateFrom} / night`, strong: true },
+    ...(property.rateFrom === null
+      ? []
+      : [{ label: `from $${property.rateFrom} / night`, strong: true }]),
   ];
 }
 
