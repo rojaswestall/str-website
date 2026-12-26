@@ -19,7 +19,7 @@ import type { Property } from "./types";
  *
  * `mapArea` places each house on the Apple map at a nearby intersection, never
  * the street address (which stays internal); the map also caps how far it
- * zooms in. South Austin Stay and Fire Side Home are Dan Jean Units A and B,
+ * zooms in. Fire Side Home and South Austin Stay are Dan Jean Units A and B,
  * one building near Manchaca Rd & William Cannon Dr: their pins sit about
  * 500 m apart, either side of that intersection, so each can be tapped on its
  * own on the zoomed-out map.
@@ -83,9 +83,11 @@ export const properties: Property[] = [
     mapArea: { latitude: 30.238, longitude: -97.855 },
   },
   {
+    // Titles swapped with "fire-side" in December 2026; slugs, and so URLs and
+    // photo folders, kept as they were.
     slug: "south-austin",
-    name: "South Austin Stay",
-    shortName: "South Austin",
+    name: "Fire Side Home",
+    shortName: "Fire Side",
     airbnbTitle: "Fast WiFi |Garage| Yard | 3BR • 5 Beds • Sleeps 8+",
     neighborhood: "South Austin",
     locationLine: "South Austin · garage and yard",
@@ -141,8 +143,8 @@ export const properties: Property[] = [
   },
   {
     slug: "fire-side",
-    name: "Fire Side Home",
-    shortName: "Fire Side",
+    name: "South Austin Stay",
+    shortName: "South Austin",
     airbnbTitle: "Spacious 3BR Home • Near Radio Coffee • Fast Wi-Fi",
     neighborhood: "South Austin",
     locationLine: "South Austin · near Radio Coffee & Beer",

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const HOUSES = ["An Oak Hill Home", "South Austin Stay", "Fire Side Home"];
+const HOUSES = ["An Oak Hill Home", "Fire Side Home", "South Austin Stay"];
 
 test.describe("area guide", () => {
   test("lists every pick with the drive time from each house", async ({
@@ -175,7 +175,7 @@ test.describe("area guide", () => {
     expect(coffee).toBeLessThan(total);
 
     // Combines with Closest to: still only coffee, now under closeness headings.
-    await filter.getByRole("button", { name: "South Austin Stay" }).click();
+    await filter.getByRole("button", { name: "Fire Side Home" }).click();
     await expect(page).toHaveURL(/\?kind=coffee&house=south-austin$/);
     await expect.poll(kindsShown).toEqual(["coffee"]);
     await expect(cards).toHaveCount(coffee);
@@ -225,7 +225,7 @@ test.describe("area guide", () => {
     await expect(
       page
         .getByTestId("area-filter")
-        .getByRole("button", { name: "South Austin Stay" }),
+        .getByRole("button", { name: "Fire Side Home" }),
     ).toHaveAttribute("aria-pressed", "true");
     // The South Austin houses have picks within walking distance.
     await expect(

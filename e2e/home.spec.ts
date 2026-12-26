@@ -212,8 +212,8 @@ test.describe("home page", () => {
     for (const [index, [slug, name, airbnb]] of (
       [
         ["oak-hill", "An Oak Hill Home", /rooms\/1598934202273477463/],
-        ["south-austin", "South Austin Stay", /rooms\/1655329029936239948/],
-        ["fire-side", "Fire Side Home", /rooms\/1598953749522814358/],
+        ["south-austin", "Fire Side Home", /rooms\/1655329029936239948/],
+        ["fire-side", "South Austin Stay", /rooms\/1598953749522814358/],
       ] as const
     ).entries()) {
       const record = records.nth(index);
@@ -230,11 +230,11 @@ test.describe("home page", () => {
     await expect(quotes.first()).toContainText("Melanie");
     await expect(quotes).toContainText([
       "An Oak Hill Home",
-      "South Austin Stay",
       "Fire Side Home",
+      "South Austin Stay",
       "An Oak Hill Home",
-      "South Austin Stay",
       "Fire Side Home",
+      "South Austin Stay",
     ]);
     await expect(reviews.getByTestId("review-quotes-tbc")).toHaveCount(0);
 
@@ -250,7 +250,7 @@ test.describe("home page", () => {
     await expect(current).toContainText("Adrián");
     await reviews.getByRole("button", { name: "Previous review" }).click();
     await reviews.getByRole("button", { name: "Previous review" }).click();
-    await expect(current).toContainText("Fire Side Home");
+    await expect(current).toContainText("South Austin Stay");
     await expect(reviews.getByTestId("review-counter")).toHaveText("06 / 06");
     await slides.nth(0).click();
     await expect(current).toContainText("Melanie");

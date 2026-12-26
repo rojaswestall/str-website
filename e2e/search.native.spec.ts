@@ -102,7 +102,7 @@ test.describe("GET /api/availability", () => {
     const [oakHill, southAustin, fireSide] = body.results;
     expect(southAustin).toMatchObject({
       id: DAN_JEAN_A,
-      name: "South Austin Stay",
+      name: "Fire Side Home",
       bedrooms: 3,
       maxGuests: 8,
       petsAllowed: true,
@@ -532,7 +532,7 @@ test.describe("home-page search bar", () => {
       await expect(
         page
           .getByRole("navigation", { name: "The homes" })
-          .getByRole("link", { name: "South Austin Stay" }),
+          .getByRole("link", { name: "Fire Side Home" }),
       ).toBeVisible();
     } finally {
       await context.close();
@@ -654,7 +654,7 @@ test.describe("/search results page", () => {
     await expect(
       page
         .getByRole("navigation", { name: "The homes" })
-        .getByRole("link", { name: "Fire Side Home" }),
+        .getByRole("link", { name: "South Austin Stay" }),
     ).toHaveAttribute("href", "/stays/fire-side");
     await expect(page.locator("hospitable-direct-mps")).toHaveCount(0);
     await expect(page.getByTestId("hospitable-search-stub")).toHaveCount(0);
@@ -682,7 +682,7 @@ test.describe("/search results page", () => {
 
     const southAustin = card(results, "south-austin");
     await expect(southAustin.getByRole("heading", { level: 3 })).toHaveText(
-      "South Austin Stay",
+      "Fire Side Home",
     );
     await expect(southAustin).toContainText("3 bed · 2 bath · up to 8 guests");
     await expect(southAustin).toContainText("from $124 / night");

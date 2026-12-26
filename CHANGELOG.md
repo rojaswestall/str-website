@@ -4,6 +4,13 @@ Notable changes to The Austin Collection site. Dates are when the pull
 request merged to `main`. The direct-booking widget shipped in five
 checkpoints, each its own PR, so a reader can see what each one added.
 
+## Unreleased — Fire Side Home and South Austin Stay swap titles
+
+- The two homes trade `name` and `shortName` in `content/properties.ts`.
+  Photos, descriptions, prices, booking and Airbnb links, and page URLs stay
+  with each home, so `/stays/south-austin` is now "Fire Side Home" and
+  `/stays/fire-side` is "South Austin Stay".
+
 ## Unreleased — Airbnb listing titles as subtitles
 
 - Each house's Airbnb listing title (`airbnbTitle` in
