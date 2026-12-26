@@ -427,7 +427,7 @@ test.describe("booking routes behind the widget", () => {
     expect(body.properties[1]).toMatchObject({
       id: DAN_JEAN_A,
       slug: "south-austin",
-      name: "South Austin Stay",
+      name: "Fire Side Home",
       maxGuests: expect.any(Number),
       markups: { directPct: 11, airbnbPct: 15.5 },
     });

@@ -3,8 +3,8 @@ import { expect, test } from "@playwright/test";
 const SLUGS = ["oak-hill", "south-austin", "fire-side"] as const;
 const NAMES: Record<(typeof SLUGS)[number], string> = {
   "oak-hill": "An Oak Hill Home",
-  "south-austin": "South Austin Stay",
-  "fire-side": "Fire Side Home",
+  "south-austin": "Fire Side Home",
+  "fire-side": "South Austin Stay",
 };
 
 /*
@@ -141,7 +141,7 @@ test.describe("seo", () => {
 
   for (const [path, title] of [
     ["/", "The Austin Collection"],
-    ["/stays/fire-side", "Fire Side Home"],
+    ["/stays/fire-side", "South Austin Stay"],
   ] as const) {
     test(`${path} has a canonical link and Open Graph tags`, async ({
       page,

@@ -203,9 +203,12 @@ fails `next build` and `pnpm check:content`. **Always import from
 - **Hospitable ids**: `site.hospitable` holds `mode` (default `stub`),
   `siteUuid`, `theme` (`boutique`), and `searchWidgetId`. Each property has
   `hospitable.propertyId`: Oak Hill `2338067` ("Parkwood A" in Hospitable),
-  South Austin `2338069` ("Dan Jean Unit A"), Fire Side `2338068` ("Dan Jean
-  B"), and `hospitable.uuid`, its Public API id used by the booking routes
+  `south-austin` `2338069` ("Dan Jean Unit A"), `fire-side` `2338068` ("Dan
+  Jean B"), and `hospitable.uuid`, its Public API id used by the booking routes
   (null keeps a house out of them).
+- **Slugs and titles cross over**: `/stays/south-austin` is titled "Fire Side
+  Home" and `/stays/fire-side` is titled "South Austin Stay". The hosts
+  swapped the titles in December 2026; the slugs stayed so links keep working.
 - **Map pins** are `mapPin: { x, y }` in `CitySketch`'s 400×400 viewBox, and
   `mapArea: { latitude, longitude }` on the Apple map: a neighbourhood-level
   point, never the street address (the map also caps zoom at about 2.5 km).

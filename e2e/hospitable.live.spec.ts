@@ -143,7 +143,7 @@ test.describe("hospitable widgets (hospitable mode)", () => {
     await expect(page.getByTestId("hospitable-stub")).toHaveCount(0);
 
     // And back again.
-    await others.getByRole("link", { name: "Fire Side Home" }).click();
+    await others.getByRole("link", { name: "South Austin Stay" }).click();
     await expect(page).toHaveURL(/\/stays\/fire-side$/);
     await expect(marker).toHaveCount(1);
     await expect(marker).toHaveAttribute(

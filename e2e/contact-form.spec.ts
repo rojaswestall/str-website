@@ -70,8 +70,8 @@ test.describe("contact form", () => {
     await expect(f.getByLabel("Home").locator("option")).toHaveText([
       "General",
       "An Oak Hill Home",
-      "South Austin Stay",
       "Fire Side Home",
+      "South Austin Stay",
     ]);
     await expect(
       f.getByRole("button", { name: "Send message" }),

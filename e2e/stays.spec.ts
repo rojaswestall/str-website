@@ -9,13 +9,13 @@ const HOUSES = [
   },
   {
     slug: "south-austin",
-    name: "South Austin Stay",
+    name: "Fire Side Home",
     airbnbTitle: "Fast WiFi |Garage| Yard | 3BR • 5 Beds • Sleeps 8+",
     airbnb: "https://www.airbnb.com/rooms/1655329029936239948",
   },
   {
     slug: "fire-side",
-    name: "Fire Side Home",
+    name: "South Austin Stay",
     airbnbTitle: "Spacious 3BR Home • Near Radio Coffee • Fast Wi-Fi",
     airbnb: "https://www.airbnb.com/rooms/1598953749522814358",
   },
@@ -69,7 +69,7 @@ test.describe("property pages", () => {
     });
   }
 
-  test("South Austin Stay's gallery has no stairs photo", async ({ page }) => {
+  test("Fire Side Home's gallery has no stairs photo", async ({ page }) => {
     await page.goto("/stays/south-austin");
     const gallery = page.getByTestId("gallery");
     await expect(gallery.getByRole("img", { name: "Stairs" })).toHaveCount(0);
@@ -226,7 +226,7 @@ test.describe("property pages", () => {
     await expect(
       map.locator("[data-map-pin][data-highlighted]"),
     ).toHaveAttribute("data-map-pin", "south-austin");
-    await expect(map).toContainText("South Austin · this home");
+    await expect(map).toContainText("Fire Side · this home");
   });
 
   test("the booking column is sticky on wide screens and stacks on phones", async ({

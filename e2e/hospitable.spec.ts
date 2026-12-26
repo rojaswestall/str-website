@@ -67,8 +67,8 @@ test.describe("hospitable widgets (stub mode)", () => {
     const houses = page.getByRole("navigation", { name: "The homes" });
     for (const [name, slug] of [
       ["An Oak Hill Home", "oak-hill"],
-      ["South Austin Stay", "south-austin"],
-      ["Fire Side Home", "fire-side"],
+      ["Fire Side Home", "south-austin"],
+      ["South Austin Stay", "fire-side"],
     ]) {
       await expect(houses.getByRole("link", { name })).toHaveAttribute(
         "href",
